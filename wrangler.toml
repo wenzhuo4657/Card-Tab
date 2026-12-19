@@ -1,0 +1,8 @@
+name = "card-tab"
+main = "workers.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "CARD_ORDER"
+id = "bb79014174f9416a85df5bff35ddc446"

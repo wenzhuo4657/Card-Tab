@@ -42,6 +42,10 @@ const HTML_CONTENT = `
         box-shadow: none; /* 移除阴影 */
     }
 
+    .header-row {
+        display: contents;
+    }
+
     /* 分类快捷按钮容器样式移至搜索栏内 */
 
     .category-button {
@@ -145,6 +149,7 @@ const HTML_CONTENT = `
         left: 50%;
         transform: translate(-50%, -50%);
         width: 100%;
+        box-sizing: border-box;
         max-width: none; /* 不限制最大宽度，使分类按钮有更多空间 */
         text-align: center;
         padding: 0 10px; /* 添加左右内边距 */
@@ -241,98 +246,6 @@ const HTML_CONTENT = `
 
     body.dark-theme .github-btn svg {
         fill: #5d7fb9;
-    }
-
-    /* 书签搜索图标按钮样式 */
-    .bookmark-search-toggle {
-        background-color: #43b883;
-        color: white;
-        border: none;
-        border-radius: 4px;
-        padding: 0;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        position: relative;
-    }
-
-    .bookmark-search-toggle:hover {
-        background-color: #35a674;
-        transform: translateY(-2px);
-    }
-
-    .bookmark-search-toggle svg {
-        width: 20px;
-        height: 20px;
-        stroke: white;
-    }
-
-    body.dark-theme .bookmark-search-toggle {
-        background-color: #5d7fb9;
-    }
-
-    body.dark-theme .bookmark-search-toggle:hover {
-        background-color: #4a6fa5;
-    }
-
-    /* 下拉书签搜索框样式 */
-    .bookmark-search-dropdown {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        width: 140px;
-        background-color: white;
-        border: 1px solid #e0e0e0;
-        border-radius: 4px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        padding: 8px;
-        margin-top: 4px;
-        display: none;
-        z-index: 1002;
-    }
-
-    .bookmark-search-dropdown.show {
-        display: block;
-    }
-
-    .bookmark-search-dropdown input {
-        width: 100%;
-        border: 1px solid #e0e0e0;
-        border-radius: 4px;
-        padding: 8px 12px;
-        font-size: 13px;
-        transition: all 0.3s ease;
-        box-sizing: border-box;
-    }
-
-    .bookmark-search-dropdown input:focus {
-        border-color: #43b883;
-        box-shadow: 0 0 0 2px rgba(67, 184, 131, 0.2);
-        outline: none;
-    }
-
-    .bookmark-search-dropdown input::placeholder {
-        color: #999;
-    }
-
-    body.dark-theme .bookmark-search-dropdown {
-        background-color: #323642;
-        border-color: #444;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    }
-
-    body.dark-theme .bookmark-search-dropdown input {
-        background-color: #252830;
-        color: #e3e3e3;
-        border-color: #444;
-    }
-
-    body.dark-theme .bookmark-search-dropdown input::placeholder {
-        color: #888;
     }
 
     /* 登录弹窗样式 */
@@ -639,24 +552,26 @@ const HTML_CONTENT = `
 
     /* 搜索栏样式 */
     .search-container {
-        margin-top: 10px;
+        margin-top: 8px;
         display: flex;
         flex-direction: column;
         align-items: center;
         width: 100%;
+        padding: 0 16px;
+        box-sizing: border-box;
     }
 
     .search-bar {
         display: flex;
-        justify-content: center;
-        margin-bottom: 10px;
+        align-items: stretch;
         width: 100%;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
-        border-radius: 8px;
+        max-width: 620px;
+        height: 48px;
+        margin: 0 auto 8px;
+        border-radius: 14px;
         overflow: hidden;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        background-color: #fff;
+        box-shadow: 0 5px 18px rgba(31, 41, 55, 0.08);
         border: 1px solid #e0e0e0;
         transition: all 0.3s ease;
     }
@@ -664,25 +579,6 @@ const HTML_CONTENT = `
     .search-bar:focus-within {
         box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
         border-color: #43b883;
-    }
-
-    .search-bar select {
-        border: none;
-        background-color: #f4f7fa;
-        padding: 10px 15px;
-        font-size: 14px;
-        color: #43b883;
-        width: 120px;
-        outline: none;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="6" viewBox="0 0 12 6"><path fill="%2343b883" d="M0 0l6 6 6-6z"/></svg>');
-        background-repeat: no-repeat;
-        background-position: right 10px center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        border-radius: 0;
     }
 
     /* 下拉菜单样式 */
@@ -699,12 +595,7 @@ const HTML_CONTENT = `
     body.dark-theme .search-bar {
         border-color: #323642;
         background-color: #1e2128;
-    }
-
-    body.dark-theme .search-bar select {
-        background-color: #252830;
-        color: #5d7fb9;
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="6" viewBox="0 0 12 6"><path fill="%235d7fb9" d="M0 0l6 6 6-6z"/></svg>');
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
     }
 
     body.dark-theme .search-bar input {
@@ -725,8 +616,9 @@ const HTML_CONTENT = `
 
     .search-bar input {
         flex: 1;
+        min-width: 0;
         border: none;
-        padding: 10px 15px;
+        padding: 0 16px;
         font-size: 14px;
         background-color: #fff;
         outline: none;
@@ -736,9 +628,16 @@ const HTML_CONTENT = `
         border: none;
         background-color: #43b883;
         color: white;
-        padding: 0 20px;
+        width: 52px;
+        flex: 0 0 52px;
         cursor: pointer;
         transition: background-color 0.3s;
+    }
+
+    .search-bar button svg {
+        width: 19px;
+        height: 19px;
+        vertical-align: middle;
     }
 
     .search-bar button:hover {
@@ -748,15 +647,18 @@ const HTML_CONTENT = `
     /* 分类按钮容器样式 - 移至固定元素区域内 */
     .category-buttons-container {
         display: flex;
-        flex-wrap: wrap; /* 允许按钮换行显示 */
-        justify-content: center; /* 居中排列按钮 */
-        gap: 6px;
-        padding: 8px 12px;
-        width: 100%;
-        max-width: 1200px; /* 增加容器宽度，确保能显示更多按钮 */
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 5px 12px;
+        width: min(100%, 1120px);
+        box-sizing: border-box;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
         margin-left: auto;
         margin-right: auto;
-        margin-top: 5px; /* 减少与搜索栏的距离 */
+        margin-top: 0;
         background-color: transparent; /* 背景透明 */
         border-radius: 8px;
         box-shadow: none; /* 移除阴影 */
@@ -1184,38 +1086,105 @@ const HTML_CONTENT = `
     /* 响应式设计 */
     @media (max-width: 480px) {
         .fixed-elements {
-            position: fixed; /* 恢复固定定位，确保分类按钮位置正确 */
-            padding: 8px 12px 5px 12px; /* 紧凑的内边距 */
+            position: sticky;
+            top: 0;
+            left: auto;
+            right: auto;
             height: auto;
-            min-height: 140px; /* 增加最小高度，确保有足够空间 */
-            box-shadow: none; /* 移除阴影 */
+            min-height: 0;
+            padding: 12px 14px 10px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 22px rgba(31, 41, 55, 0.08);
+            border-bottom: 1px solid rgba(31, 41, 55, 0.06);
         }
 
         body.dark-theme .fixed-elements {
-            box-shadow: none; /* 移除阴影 */
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+            border-bottom-color: rgba(255, 255, 255, 0.06);
         }
 
-        /* 移动端一言样式调整 - 紧凑显示 */
+        .header-row {
+            display: flex;
+            position: relative;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .fixed-elements h3 {
+            position: static;
+            flex: 1 1 auto;
+            min-width: 0;
+            font-size: 18px;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .top-right-controls {
+            position: static;
+            top: auto;
+            right: auto;
+            flex: 0 0 auto;
+            gap: 7px;
+            z-index: auto;
+        }
+
+        .admin-btn,
+        .login-btn {
+            min-height: 36px;
+            padding: 7px 9px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .center-content {
+            position: static;
+            transform: none;
+            width: 100%;
+            padding: 0;
+            text-align: left;
+        }
+
         #hitokoto {
-            margin: 3px 0 6px 0; /* 紧凑的上下边距 */
-            font-size: 12px; /* 减小字体 */
-            line-height: 1.3; /* 紧凑行高 */
-            padding: 0 8px; /* 左右内边距 */
+            max-width: none;
+            margin: 0 0 12px;
+            padding: 0 4px;
+            font-size: 12px;
+            line-height: 1.45;
+            text-align: center;
+        }
+
+        .search-container {
+            margin: 0;
+            padding: 0;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: none;
+            height: 46px;
+            margin: 0;
+            border-radius: 13px;
+        }
+
+        .search-bar button {
+            width: 46px;
+            flex: 0 0 46px;
         }
 
         .category-buttons-container {
             width: 100%;
             max-width: none;
-            padding: 6px;
-            overflow-x: auto; /* 允许水平滚动 */
-            flex-wrap: nowrap; /* 不允许按钮换行 */
-            justify-content: flex-start; /* 左对齐排列按钮 */
-            margin: 8px auto 5px; /* 紧凑的分类按钮边距 */
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE and Edge */
-            background-color: transparent; /* 移动端也透明 */
-            border-radius: 8px;
-            gap: 4px; /* 减小按钮间距 */
+            margin: 10px 0 0;
+            padding: 2px 0 5px;
+            gap: 8px;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            -ms-overflow-style: auto;
         }
 
         body.dark-theme .category-buttons-container {
@@ -1223,55 +1192,22 @@ const HTML_CONTENT = `
         }
 
         .category-button {
-            padding: 4px 8px;
-            font-size: 11px;
-            margin: 0 1px;
+            flex: 0 0 auto;
+            margin: 0;
+            padding: 7px 12px;
+            font-size: 12px;
+            white-space: nowrap;
         }
 
         .content {
-            margin-top: 150px; /* 增加顶部边距，适配更高的固定元素 */
-            margin-bottom: 100px; /* 为底部的分类按钮和版权信息留出空间 */
-            padding: 15px; /* 保持内边距 */
+            margin-top: 0;
+            margin-bottom: 100px;
+            padding: 16px 10px;
             transition: opacity 0.3s ease;
-        }
-
-        /* 移动端center-content布局优化 */
-        .center-content {
-            position: static; /* 移动端使用静态定位 */
-            transform: none; /* 取消变换 */
-            width: 100%;
-            text-align: center;
-            padding: 0 8px; /* 减少左右内边距 */
         }
 
         .loading .content {
             opacity: 0.6;
-        }
-
-        /* 移动端搜索容器样式 */
-        .search-container {
-            margin-top: 15px; /* 增加上边距，与右上角按钮拉开距离 */
-        }
-
-        .search-bar {
-            flex-wrap: nowrap;
-            max-width: 320px; /* 限制移动端搜索栏宽度 */
-            width: 90%; /* 相对宽度 */
-            margin: 6px auto 8px auto; /* 居中显示 */
-        }
-
-        .search-bar select {
-            width: 80px; /* 缩小选择框宽度，参考佬友修改版 */
-            flex: 0 0 auto;
-            font-size: 12px; /* 减小字体以适应更小宽度 */
-        }
-
-        .search-bar input {
-            flex: 1;
-        }
-
-        .search-bar button {
-            flex: 0 0 auto;
         }
 
         .admin-controls input,
@@ -1281,46 +1217,39 @@ const HTML_CONTENT = `
             font-size: 14px;
         }
 
-        .category-button {
-            flex: 0 0 auto;
-            font-size: 12px;
-            padding: 5px 12px;
-            white-space: nowrap;
-            margin: 0 3px; /* 水平间距 */
-        }
-
         .card-container {
             display: grid;
-            grid-template-columns: repeat(2, minmax(140px, 1fr));
-            column-gap: 20px;
-            row-gap: 10px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 12px;
+            row-gap: 12px;
             justify-content: center;
-            padding: 12px;
+            padding: 8px 0;
             margin: 0 auto;
         }
 
         .card {
             width: auto;
             max-width: 100%;
+            min-width: 0;
             padding: 12px;
             margin: 0;
             border-radius: 8px;
         }
 
-        .card-title {
-            font-size: 13px;
+        .card-title,
+        .card-url {
+            max-width: 100%;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 100%;
+        }
+
+        .card-title {
+            font-size: 13px;
         }
 
         .card-url {
             font-size: 11px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
         }
 
         .add-remove-controls {
@@ -1329,14 +1258,11 @@ const HTML_CONTENT = `
             top: auto;
             transform: none;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .round-btn {
             right: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             width: 36px;
             height: 36px;
             font-size: 20px;
@@ -1359,9 +1285,20 @@ const HTML_CONTENT = `
             padding: 20px;
         }
 
+        .section {
+            padding: 0 8px;
+            margin-bottom: 24px;
+        }
+
         .section-title {
-            font-size: 20px;
-            min-width: 100px;
+            font-size: 18px;
+            min-width: 0;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .card-container {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
@@ -1792,28 +1729,8 @@ const HTML_CONTENT = `
 
 <body>
     <div class="fixed-elements">
-        <h3>我的导航</h3>
-        <div class="center-content">
-            <!-- 一言模块 -->
-            <p id="hitokoto">
-                <a href="#" id="hitokoto_text"></a>
-            </p>
-            <script src="https://v1.hitokoto.cn/?encode=js&select=%23hitokoto" defer></script>
-            <!-- 搜索栏 -->
-            <div class="search-container">
-                <div class="search-bar">
-                    <select id="search-engine-select">
-                        <option value="baidu">百度</option>
-                        <option value="bing">必应</option>
-                        <option value="google">谷歌</option>
-                        <option value="duckduckgo">DuckDuckGo</option>
-                    </select>
-                    <input type="text" id="search-input" placeholder="">
-                    <button id="search-button">🔍</button>
-                </div>
-            </div>
-            <div id="category-buttons-container" class="category-buttons-container"></div>
-        </div>
+        <div class="header-row">
+            <h3>我的导航</h3>
         <!-- 右上角控制区域 -->
         <div class="top-right-controls">
             <button class="admin-btn" id="admin-btn" onclick="toggleAdminMode()" style="display: none;">设置</button>
@@ -1823,17 +1740,27 @@ const HTML_CONTENT = `
                     <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
             </button>
-            <div class="bookmark-search-toggle" onclick="toggleBookmarkSearch()">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <path d="m21 21-4.35-4.35"></path>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-                <div class="bookmark-search-dropdown" id="bookmark-search-dropdown">
-                    <input type="text" id="bookmark-search-input" placeholder="搜索书签...">
+        </div>
+        </div>
+        <div class="center-content">
+            <!-- 一言模块 -->
+            <p id="hitokoto">
+                <a href="#" id="hitokoto_text"></a>
+            </p>
+            <script src="https://v1.hitokoto.cn/?encode=js&select=%23hitokoto" defer></script>
+            <!-- 搜索栏 -->
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="search" id="search-input" placeholder="搜索导航名称..." autocomplete="off" aria-label="搜索导航名称">
+                    <button id="search-button" type="button" aria-label="搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
+            <div id="category-buttons-container" class="category-buttons-container"></div>
         </div>
     </div>
     <div class="content">
@@ -1962,16 +1889,6 @@ const HTML_CONTENT = `
     <div id="custom-tooltip"></div>
 
     <script>
-    // 搜索引擎配置
-    const searchEngines = {
-        baidu: "https://www.baidu.com/s?wd=",
-        bing: "https://www.bing.com/search?q=",
-        google: "https://www.google.com/search?q=",
-        duckduckgo: "https://duckduckgo.com/?q="
-    };
-
-    let currentEngine = "baidu";
-
     // 日志记录函数
     function logAction(action, details) {
         const timestamp = new Date().toISOString();
@@ -1979,37 +1896,14 @@ const HTML_CONTENT = `
         console.log(logEntry);
     }
 
-    // 设置当前搜索引擎
-    function setActiveEngine(engine) {
-        currentEngine = engine;
-        document.getElementById('search-engine-select').value = engine;
-        logAction('设置搜索引擎', { engine });
-    }
-
-    // 搜索引擎选择框变更事件
-    document.getElementById('search-engine-select').addEventListener('change', function() {
-        setActiveEngine(this.value);
-    });
-
-    // 搜索按钮点击事件
-    document.getElementById('search-button').addEventListener('click', () => {
-        const query = document.getElementById('search-input').value;
-        if (query) {
-            logAction('执行搜索', { engine: currentEngine, query });
-            window.open(searchEngines[currentEngine] + encodeURIComponent(query), '_blank');
+    document.getElementById('search-button').addEventListener('click', runNameSearch);
+    document.getElementById('search-input').addEventListener('input', runNameSearch);
+    document.getElementById('search-input').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            runNameSearch();
         }
     });
-
-    // 搜索输入框回车事件
-    document.getElementById('search-input').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            document.getElementById('search-button').click();
-        }
-    });
-
-    // 初始化搜索引擎
-    setActiveEngine(currentEngine);
-
     // 全局变量
     let publicLinks = [];
     let privateLinks = [];
@@ -2252,10 +2146,11 @@ const HTML_CONTENT = `
 
         // 获取视窗高度
         const viewportHeight = window.innerHeight;
-        // 考虑固定元素的高度
-        const fixedElementsHeight = 170;
-        // 计算视窗中心点
-        const viewportCenter = viewportHeight / 2 + fixedElementsHeight;
+        // 固定顶栏在移动端占据文档空间，按内容区中心判断当前分类。
+        const fixedElementsHeight = document.querySelector('.fixed-elements').getBoundingClientRect().height;
+        const viewportCenter = window.innerWidth <= 480
+            ? (viewportHeight + fixedElementsHeight) / 2
+            : viewportHeight / 2 + 170;
 
         // 找出最接近视窗中心的分类
         let closestSection = null;
@@ -2313,13 +2208,9 @@ const HTML_CONTENT = `
     function scrollToCategory(category) {
         const section = document.getElementById(category);
         if (section) {
-            // 计算滚动位置，考虑顶部固定元素的高度和额外偏移量
-            let offset = 230; // 减小偏移量，确保分类标题和第一行书签完全可见
-
-            // 检查是否为移动设备
-            if (window.innerWidth <= 480) {
-                offset = 120; // 移动设备上的偏移量
-            }
+            // 滚动到分类时避开顶部栏。
+            const headerHeight = document.querySelector('.fixed-elements').getBoundingClientRect().height;
+            const offset = window.innerWidth <= 480 ? headerHeight + 12 : 230;
 
             // 滚动到分类位置
             const sectionRect = section.getBoundingClientRect();
@@ -3149,29 +3040,6 @@ const HTML_CONTENT = `
         logAction('访问GitHub仓库');
     }
 
-    // 切换书签搜索下拉框
-    function toggleBookmarkSearch() {
-        const dropdown = document.getElementById('bookmark-search-dropdown');
-        const isVisible = dropdown.classList.contains('show');
-
-        if (isVisible) {
-            dropdown.classList.remove('show');
-        } else {
-            dropdown.classList.add('show');
-            document.getElementById('bookmark-search-input').focus();
-        }
-    }
-
-    // 点击页面其他地方关闭书签搜索下拉框
-    document.addEventListener('click', function(event) {
-        const searchToggle = document.querySelector('.bookmark-search-toggle');
-        const dropdown = document.getElementById('bookmark-search-dropdown');
-
-        if (!searchToggle.contains(event.target)) {
-            dropdown.classList.remove('show');
-        }
-    });
-
     // 登录密码输入框回车事件
     document.getElementById('login-password').addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
@@ -3571,119 +3439,78 @@ const HTML_CONTENT = `
     // 全局变量，标记是否正在显示搜索结果
     let isShowingSearchResults = false;
 
-    // 书签搜索功能 - 简化版
-    function searchBookmarks(query) {
-        if (!query || query.trim() === '') {
-            hideSearchResults();
+    function runNameSearch() {
+        const query = document.getElementById('search-input').value.trim();
+        if (!query) {
+            if (isShowingSearchResults) hideSearchResults();
             return;
         }
+        searchBookmarks(query);
+    }
 
-        query = query.toLowerCase().trim();
-        const sectionsContainer = document.getElementById('sections-container');
+    function createSearchResultsHeader(title, count) {
+        const header = document.createElement('div');
+        header.className = 'search-results-header';
 
-        // 只搜索书签名称，简化搜索逻辑
-        const visibleLinks = links;
-        const matchedLinks = visibleLinks.filter(link =>
-            link.name.toLowerCase().includes(query)
-        );
-
-        // 清空主内容区域
-        sectionsContainer.innerHTML = '';
-
-        // 创建搜索结果头部
-        const searchHeader = document.createElement('div');
-        searchHeader.className = 'search-results-header';
-
-        const searchTitle = document.createElement('div');
-        searchTitle.className = 'search-results-title';
-        searchTitle.textContent = '搜索结果 (' + matchedLinks.length + '个)';
+        const heading = document.createElement('div');
+        heading.className = 'search-results-title';
+        heading.textContent = title + '（' + count + ' 个结果）';
 
         const backButton = document.createElement('button');
         backButton.className = 'back-to-main';
-        backButton.textContent = '返回主页';
+        backButton.textContent = '清除搜索';
         backButton.onclick = hideSearchResults;
 
-        searchHeader.appendChild(searchTitle);
-        searchHeader.appendChild(backButton);
-        sectionsContainer.appendChild(searchHeader);
+        header.appendChild(heading);
+        header.appendChild(backButton);
+        return header;
+    }
+
+    function showNoSearchResults(container, message) {
+        const noResults = document.createElement('div');
+        noResults.className = 'no-search-results';
+        noResults.textContent = message;
+        container.appendChild(noResults);
+    }
+
+    function hideCategoryButtonsForSearch() {
+        const categoryButtonsContainer = document.getElementById('category-buttons-container');
+        if (categoryButtonsContainer) categoryButtonsContainer.style.display = 'none';
+        isShowingSearchResults = true;
+    }
+
+    // 仅按导航名称查找，结果仍受当前登录权限限制。
+    function searchBookmarks(query) {
+        const normalizedQuery = query.toLocaleLowerCase();
+        const matchedLinks = links.filter(link =>
+            String(link.name || '').toLocaleLowerCase().includes(normalizedQuery)
+        );
+        const sectionsContainer = document.getElementById('sections-container');
+        sectionsContainer.innerHTML = '';
+        sectionsContainer.appendChild(createSearchResultsHeader('名称匹配结果', matchedLinks.length));
 
         if (matchedLinks.length === 0) {
-            const noResults = document.createElement('div');
-            noResults.className = 'no-search-results';
-            noResults.textContent = '没有找到匹配的书签';
-            noResults.style.textAlign = 'center';
-            noResults.style.padding = '40px';
-            noResults.style.color = '#666';
-            sectionsContainer.appendChild(noResults);
+            showNoSearchResults(sectionsContainer, '没有找到匹配的导航名称');
         } else {
-            // 创建简单的搜索结果容器
             const resultsSection = document.createElement('div');
             resultsSection.className = 'search-results-section';
-
             const cardContainer = document.createElement('div');
             cardContainer.className = 'card-container';
-
-            // 为每个匹配的链接创建卡片
-            matchedLinks.forEach(link => {
-                createCard(link, cardContainer);
-            });
-
+            matchedLinks.forEach(link => createCard(link, cardContainer));
             resultsSection.appendChild(cardContainer);
             sectionsContainer.appendChild(resultsSection);
         }
 
-        // 设置搜索状态标记
-        isShowingSearchResults = true;
-
-        // 隐藏分类按钮
-        const categoryButtonsContainer = document.getElementById('category-buttons-container');
-        if (categoryButtonsContainer) {
-            categoryButtonsContainer.style.display = 'none';
-        }
-
-        logAction('执行书签搜索', { query, resultCount: matchedLinks.length });
+        hideCategoryButtonsForSearch();
+        logAction('按名称搜索导航', { query, resultCount: matchedLinks.length });
     }
 
-    // 隐藏搜索结果 - 简化版
     function hideSearchResults() {
-        // 重置标记
         isShowingSearchResults = false;
-
-        // 清空搜索框
-        document.getElementById('bookmark-search-input').value = '';
-
-        // 重新渲染正常的分类和书签
+        document.getElementById('search-input').value = '';
         renderSections();
-
-        // 显示分类按钮
-        const categoryButtonsContainer = document.getElementById('category-buttons-container');
-        if (categoryButtonsContainer) {
-            categoryButtonsContainer.style.display = 'flex';
-        }
-
-        // 重新渲染分类按钮，确保分类按钮的正确显示
         renderCategoryButtons();
     }
-
-    // 书签搜索输入框回车事件
-    document.getElementById('bookmark-search-input').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            const query = document.getElementById('bookmark-search-input').value;
-            searchBookmarks(query);
-            // 搜索后关闭下拉框
-            document.getElementById('bookmark-search-dropdown').classList.remove('show');
-        }
-    });
-
-    // 书签搜索输入框实时搜索
-    document.getElementById('bookmark-search-input').addEventListener('input', (e) => {
-        const query = e.target.value;
-        if (query.trim() === '') {
-            hideSearchResults();
-        } else {
-            searchBookmarks(query);
-        }
-    });
 
 
 

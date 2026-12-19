@@ -55,21 +55,21 @@
 
 
 
-# 部署方法：
-#### 五步即可完成部署：
-#### 1. 登录 Cloudflare：  https://www.cloudflare.com  创建workers，复制 workers.js 的代码，然后部署
-![image](https://github.com/user-attachments/assets/c067105b-91ee-43d5-90a9-806e5de5fe16)
+# 部署方法
 
-#### 2. 新建一个名为CARD_ORDER的KV存储
-![image](https://github.com/user-attachments/assets/706a7735-b47a-4f66-bdb4-827c38be692b)
+当前部署地址：https://card-tab.wenzhuo1021.workers.dev
 
-#### 3. 添加环境变量，用于设置后台管理密码。变量名为ADMIN_PASSWORD，值your_password换成你自己的密码
-![image](https://github.com/user-attachments/assets/532dcb8f-dc30-4ca9-aac9-21ef546bf367)
+项目使用 Wrangler 部署。`wrangler.toml` 配置 Worker 入口和 `CARD_ORDER` KV 绑定；后台密码通过 Cloudflare Worker Secret 管理，不要写入仓库。
 
-#### 4. 将workers的CARD_ORDER变量与新建的KV存储绑定，用于存储书签
-![image](https://github.com/user-attachments/assets/9b166809-5b1e-451e-be99-253f6e60be54)
+```bash
+npx wrangler secret put ADMIN_PASSWORD
+npx wrangler deploy
+```
 
-#### 5. 添加域名
-![image](https://github.com/user-attachments/assets/4f23eab6-e94c-49b1-9198-3c8e05dffa8a)
+首次在其他 Cloudflare 账号部署时，先创建 KV 命名空间并将返回的 ID 填入 `wrangler.toml`：
+
+```bash
+npx wrangler kv namespace create CARD_ORDER
+```
 
 ## 此项目适合轻量使用，各位随意自行魔改，喜欢的话点一下小星星就行，谢谢！
