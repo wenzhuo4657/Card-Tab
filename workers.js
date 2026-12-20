@@ -2120,7 +2120,7 @@ const HTML_CONTENT = `
 
             // 显示或隐藏按钮容器
             if (visibleButtonsCount > 0) {
-                buttonsContainer.style.display = 'flex';
+                buttonsContainer.style.display = '';
             } else {
                 buttonsContainer.style.display = 'none';
             }
@@ -2139,50 +2139,24 @@ const HTML_CONTENT = `
             return;
         }
 
-        // 获取所有分类区域
-        const sections = document.querySelectorAll('.section');
-        if (!sections.length) return;
+        const sections = [...document.querySelectorAll('#sections-container .section')];
+        const buttons = document.querySelectorAll('.category-button');
+        const activeLine = window.innerWidth <= 480
+            ? window.innerHeight * 0.4
+            : window.innerHeight / 2 + 170;
 
-        // 获取视窗高度
-        const viewportHeight = window.innerHeight;
-        const viewportCenter = window.innerWidth <= 480
-            ? viewportHeight / 2
-            : viewportHeight / 2 + 170;
-
-        // 找出最接近视窗中心的分类
-        let closestSection = null;
-        let closestDistance = Infinity;
-
+        // 顶部分类栏尚未滚出屏幕时，分类内容可能还在首屏下方；此时不默认高亮第一项。
+        let activeSection = null;
         sections.forEach(section => {
-            const rect = section.getBoundingClientRect();
-            // 计算分类区域的中心点
-            const sectionCenter = rect.top + rect.height / 2;
-            // 计算到视窗中心的距离
-            const distance = Math.abs(sectionCenter - viewportCenter);
-
-            if (distance < closestDistance) {
-                closestDistance = distance;
-                closestSection = section;
+            if (section.getBoundingClientRect().top <= activeLine) {
+                activeSection = section;
             }
         });
 
-        if (closestSection) {
-            const cardContainer = closestSection.querySelector('.card-container');
-            if (cardContainer && cardContainer.id) {
-                const categoryId = cardContainer.id;
-                const buttons = document.querySelectorAll('.category-button');
-
-                // 移除所有活跃状态
-                buttons.forEach(btn => btn.classList.remove('active'));
-
-                // 为匹配的分类按钮添加活跃状态
-                buttons.forEach(btn => {
-                    if (btn.dataset.category === categoryId) {
-                        btn.classList.add('active');
-                    }
-                });
-            }
-        }
+        const activeCategory = activeSection?.querySelector('.card-container')?.id || null;
+        buttons.forEach(button => {
+            button.classList.toggle('active', button.dataset.category === activeCategory);
+        });
     }
 
     // 添加滚动事件监听器，滚动时更新活跃的分类按钮
