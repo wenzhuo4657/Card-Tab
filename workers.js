@@ -50,6 +50,7 @@ const HTML_CONTENT = `
 
     .category-button {
         padding: 5px 10px;
+        text-align: left;
         border-radius: 15px;
         background-color: #f9fafb;
         color: #43b883;
@@ -648,7 +649,7 @@ const HTML_CONTENT = `
     .category-buttons-container {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 8px;
         padding: 5px 12px;
         width: min(100%, 1120px);
@@ -1173,6 +1174,8 @@ const HTML_CONTENT = `
             padding: 0;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
+            justify-content: start;
+            justify-items: stretch;
             gap: 8px;
             overflow: visible;
         }
@@ -1189,6 +1192,7 @@ const HTML_CONTENT = `
             margin: 0;
             padding: 6px 8px;
             font-size: 12px;
+            text-align: left;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
