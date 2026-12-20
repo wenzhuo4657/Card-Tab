@@ -656,6 +656,10 @@ const HTML_CONTENT = `
         overflow-x: auto;
         overflow-y: hidden;
         scrollbar-width: thin;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 12px;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
         margin-left: auto;
         margin-right: auto;
         margin-top: 0;
@@ -703,9 +707,30 @@ const HTML_CONTENT = `
         background: #555;
     }
 
-    /* 分类按钮容器滚动条 */
+    /* 分类栏使用低对比度的细滚动条 */
     .category-buttons-container::-webkit-scrollbar {
-        height: 4px;
+        height: 3px;
+    }
+
+    .category-buttons-container::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .category-buttons-container::-webkit-scrollbar-thumb {
+        background: rgba(67, 184, 131, 0.32);
+        border-radius: 999px;
+    }
+
+    .category-buttons-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(67, 184, 131, 0.58);
+    }
+
+    body.dark-theme .category-buttons-container::-webkit-scrollbar-thumb {
+        background: rgba(93, 127, 185, 0.48);
+    }
+
+    body.dark-theme .category-buttons-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(93, 127, 185, 0.72);
     }
 
     /* 浮动按钮组样式 */
@@ -1183,8 +1208,17 @@ const HTML_CONTENT = `
             justify-content: flex-start;
             overflow-x: auto;
             overflow-y: hidden;
-            scrollbar-width: thin;
-            -ms-overflow-style: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-snap-type: x proximity;
+            scroll-padding-inline: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-buttons-container::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
         }
 
         body.dark-theme .category-buttons-container {
@@ -1197,6 +1231,7 @@ const HTML_CONTENT = `
             padding: 7px 12px;
             font-size: 12px;
             white-space: nowrap;
+            scroll-snap-align: start;
         }
 
         .content {
