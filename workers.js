@@ -647,19 +647,13 @@ const HTML_CONTENT = `
     /* 分类按钮容器样式 - 移至固定元素区域内 */
     .category-buttons-container {
         display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 8px;
         padding: 5px 12px;
         width: min(100%, 1120px);
         box-sizing: border-box;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: thin;
-        scroll-snap-type: x proximity;
-        scroll-padding-inline: 12px;
-        overscroll-behavior-x: contain;
-        -webkit-overflow-scrolling: touch;
+        overflow: visible;
         margin-left: auto;
         margin-right: auto;
         margin-top: 0;
@@ -705,32 +699,6 @@ const HTML_CONTENT = `
 
     body.dark-theme::-webkit-scrollbar-thumb:hover {
         background: #555;
-    }
-
-    /* 分类栏使用低对比度的细滚动条 */
-    .category-buttons-container::-webkit-scrollbar {
-        height: 3px;
-    }
-
-    .category-buttons-container::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    .category-buttons-container::-webkit-scrollbar-thumb {
-        background: rgba(67, 184, 131, 0.32);
-        border-radius: 999px;
-    }
-
-    .category-buttons-container::-webkit-scrollbar-thumb:hover {
-        background: rgba(67, 184, 131, 0.58);
-    }
-
-    body.dark-theme .category-buttons-container::-webkit-scrollbar-thumb {
-        background: rgba(93, 127, 185, 0.48);
-    }
-
-    body.dark-theme .category-buttons-container::-webkit-scrollbar-thumb:hover {
-        background: rgba(93, 127, 185, 0.72);
     }
 
     /* 浮动按钮组样式 */
@@ -1111,8 +1079,8 @@ const HTML_CONTENT = `
     /* 响应式设计 */
     @media (max-width: 480px) {
         .fixed-elements {
-            position: sticky;
-            top: 0;
+            position: relative;
+            top: auto;
             left: auto;
             right: auto;
             height: auto;
@@ -1202,23 +1170,11 @@ const HTML_CONTENT = `
             width: 100%;
             max-width: none;
             margin: 10px 0 0;
-            padding: 2px 0 5px;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 8px;
-            flex-wrap: nowrap;
-            justify-content: flex-start;
-            overflow-x: auto;
-            overflow-y: hidden;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            scroll-snap-type: x proximity;
-            scroll-padding-inline: 0;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .category-buttons-container::-webkit-scrollbar {
-            display: none;
-            width: 0;
-            height: 0;
+            overflow: visible;
         }
 
         body.dark-theme .category-buttons-container {
@@ -1226,12 +1182,16 @@ const HTML_CONTENT = `
         }
 
         .category-button {
-            flex: 0 0 auto;
+            width: 100%;
+            min-width: 0;
+            height: 36px;
+            box-sizing: border-box;
             margin: 0;
-            padding: 7px 12px;
+            padding: 6px 8px;
             font-size: 12px;
             white-space: nowrap;
-            scroll-snap-align: start;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .content {
@@ -2181,10 +2141,8 @@ const HTML_CONTENT = `
 
         // 获取视窗高度
         const viewportHeight = window.innerHeight;
-        // 固定顶栏在移动端占据文档空间，按内容区中心判断当前分类。
-        const fixedElementsHeight = document.querySelector('.fixed-elements').getBoundingClientRect().height;
         const viewportCenter = window.innerWidth <= 480
-            ? (viewportHeight + fixedElementsHeight) / 2
+            ? viewportHeight / 2
             : viewportHeight / 2 + 170;
 
         // 找出最接近视窗中心的分类
@@ -2243,9 +2201,8 @@ const HTML_CONTENT = `
     function scrollToCategory(category) {
         const section = document.getElementById(category);
         if (section) {
-            // 滚动到分类时避开顶部栏。
-            const headerHeight = document.querySelector('.fixed-elements').getBoundingClientRect().height;
-            const offset = window.innerWidth <= 480 ? headerHeight + 12 : 230;
+            // 移动端顶栏随页面滚动，目标区域只需留少量顶部间距。
+            const offset = window.innerWidth <= 480 ? 12 : 230;
 
             // 滚动到分类位置
             const sectionRect = section.getBoundingClientRect();
